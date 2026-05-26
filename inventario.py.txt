@@ -1,0 +1,58 @@
+# -------------------------------------------------
+# Fase 5 - Evaluación Final POA
+# Problema 3 - Auditoría de Inventario
+# Curso: Fundamentos de Programación
+# -------------------------------------------------
+
+# Función para calcular la cantidad a pedir
+def calcular_pedido(stock_actual, stock_minimo):
+
+    # Validar si el stock es menor al mínimo
+    if stock_actual < stock_minimo:
+
+        # Retornar la diferencia
+        return stock_minimo - stock_actual
+
+    else:
+
+        # No necesita pedido
+        return 0
+
+
+# Matriz de inventario
+inventario = [
+
+    ["A001", "Teclado", 3, 10],
+    ["A002", "Mouse", 15, 10],
+    ["A003", "Monitor", 2, 5],
+    ["A004", "Impresora", 7, 7],
+    ["A005", "Auriculares", 1, 6]
+
+]
+
+
+print("========================================")
+print("      REPORTE DE REABASTECIMIENTO")
+print("========================================")
+
+
+# Recorrer todos los artículos
+for articulo in inventario:
+
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    # Llamar función
+    cantidad_pedir = calcular_pedido(stock_actual, stock_minimo)
+
+    print("----------------------------------------")
+    print("Código:", codigo)
+    print("Artículo:", nombre)
+    print("Stock Actual:", stock_actual)
+    print("Stock Mínimo:", stock_minimo)
+    print("Cantidad a Pedir:", cantidad_pedir)
+
+print("----------------------------------------")
+print("Fin del reporte")
